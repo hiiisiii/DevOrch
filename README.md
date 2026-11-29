@@ -6,7 +6,7 @@ DevOrch is a lightweight, portable Agent Skill for ChatGPT and Codex. Its intern
 
 [한국어](README.ko.md) · [MIT license](LICENSE) · [Changelog](CHANGELOG.md)
 
-**Version:** 0.1.0-alpha.3 (public release candidate). This package is instructional Markdown, not an execution engine or security enforcement layer. It contains no executable scripts, MCP server, credentials, hooks, paid-service integration or automatic installation.
+**Version:** 0.1.0-alpha.3 (public alpha). This package is instructional Markdown, not an execution engine or security enforcement layer. It contains no executable scripts, MCP server, credentials, hooks, paid-service integration or automatic installation.
 
 ## What it does
 
@@ -49,6 +49,6 @@ Use local tools or the existing approved GitHub Runner when sufficient. For an e
 
 ## Validation and limitations
 
-The original alpha.3 skill files were exercised in ChatGPT and Codex decision-plan probes. The Codex local files matched the verified source hashes; available Superpowers instructions were read and Context7 tools were listed. A bounded existing-project repair supplied practical-use evidence. These are not guarantees of universal compatibility, mandatory skill activation, external API availability, security enforcement, or measured cost/time savings. Public distribution and a public-install check remain pending until release approval. External skills/tools are not bundled; their licenses, availability, permissions and usage costs remain separate.
+The original alpha.3 skill files were exercised in ChatGPT and Codex decision-plan probes. The Codex local files matched the verified source hashes; available Superpowers instructions were read and Context7 tools were listed. A bounded existing-project repair supplied practical-use evidence. These are not guarantees of universal compatibility, mandatory skill activation, external API availability, security enforcement, or measured cost/time savings. The source is publicly available on GitHub. A fresh clone and project-local copy on Codex CLI 0.172.0 were verified against the original two skill-file SHA-256 hashes on 2026-11-30; this installation check did not invoke a model. External skills/tools are not bundled; their licenses, availability, permissions and usage costs remain separate.
 
-The two skill files in this candidate are byte-identical to the previously tested alpha.3; documentation only has been updated. See [LICENSE](LICENSE).
+The two skill files in this public alpha are byte-identical to the previously tested alpha.3; documentation only has been updated. See [LICENSE](LICENSE).
