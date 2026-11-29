@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "devorch",
+  "version": "0.1.0-alpha.3",
+  "description": "Adaptive software-development orchestration for ChatGPT and Codex.",
+  "keywords": [
+    "agent-skills",
+    "software-development",
+    "debugging",
+    "testing",
+    "quality-assurance",
+    "tool-selection"
+  ],
+  "license": "MIT"
+}
