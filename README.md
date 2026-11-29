@@ -1,43 +1,58 @@
 # DevOrch
 
-**Adaptive development workflows for AI coding assistants.**
+**The right development skills for the task at hand.**
 
-DevOrch is a lightweight Agent Skill that selects the right development skills and tools for each task. It works with ChatGPT and Codex, combining existing tools such as Superpowers and Context7 when they are useful, without requiring a fixed toolchain or a separate agent runtime.
+DevOrch is an Agent Skill for ChatGPT and Codex that adapts the development workflow to each task. It combines the capabilities of Superpowers, Context7, and existing project tools when needed, from a small bug fix to a complex integration.
 
-[한국어](README.ko.md) · [MIT License](LICENSE) · [Changelog](CHANGELOG.md)
+[한국어](README.ko.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
 
-Version: `0.1.0-alpha.3`
+## Why DevOrch?
 
-## Features
+Superpowers provides development methods such as debugging and test-driven development. Context7 supplies technical documentation for external libraries and APIs. DevOrch helps decide **which capabilities to use, when to use them, and when the work is complete**.
 
-- **Adaptive skill selection:** Choose planning, debugging, test-driven development, or verification according to the task.
-- **Version-aware research:** Consult Context7 for uncertain external APIs and libraries, matching the installed version.
-- **Project-aware execution:** Respect existing project instructions, acceptance criteria, and authorization boundaries.
-- **Minimal changes:** Reuse existing tools, tests, and execution workflows instead of introducing unnecessary infrastructure.
-- **Evidence-based completion:** Reuse valid QA evidence and run outstanding required checks rather than repeating verification without a reason.
+- Select skills and tools according to the problem.
+- Follow the project's requirements and acceptance criteria.
+- Reuse existing tests, tools, and execution workflows.
+- Consult documentation for the installed dependency version.
+- Reuse valid verification evidence and perform outstanding required checks.
 
 ## How it works
 
 ```mermaid
 flowchart TD
-    A[Development request] --> B[Understand project requirements]
-    B --> C[Select necessary skills and tools]
-    C --> D[Use existing execution workflow]
-    D --> E[Verify against acceptance criteria]
-    E --> F[Report result or blocker]
+    A[Development request] --> B[Understand project and acceptance criteria]
+    B --> C[Select relevant skills and tools]
+    C --> D[Investigate or implement]
+    D --> E[Verify results]
+    E --> F{Acceptance criteria met?}
+    F -->|Yes| G[Report completion]
+    F -->|Further work is authorized| C
+    F -->|Missing evidence or permission| H[Report blocker]
 ```
 
-Superpowers provides development methods; Context7 provides version-specific technical references when needed. DevOrch coordinates their use and can also work with existing local tools when either is unavailable.
+### Adaptive skill selection
 
-## Install in Codex
+| Development task | Example skill and tool selection |
+| --- | --- |
+| Small code fix | TDD + existing test runner |
+| Unexplained failure | Systematic Debugging |
+| Library integration bug | Systematic Debugging + version-matched Context7 + TDD |
+| New feature design | Brainstorming + Writing Plans |
+| Evaluate existing QA | Verification Before Completion + existing QA records |
 
-Clone the repository:
+These are illustrative combinations. DevOrch adapts the selection as the task evolves and follows the project's required verification.
+
+## Installation
+
+### Codex
+
+Clone DevOrch:
 
 ```bash
-git clone https://github.com/hiiisiii/DevOrch.git
+git clone --depth 1 https://github.com/hiiisiii/DevOrch.git
 ```
 
-From your target project's root, copy the skill (replace the path with the actual clone location):
+In your target project, install the `dev` skill. Set `SOURCE` to the directory you cloned:
 
 ```bash
 SOURCE=/path/to/DevOrch
@@ -45,35 +60,37 @@ mkdir -p .agents/skills
 if [ ! -e .agents/skills/dev ] && [ ! -L .agents/skills/dev ]; then
   cp -R "$SOURCE/skills/dev" .agents/skills/
 else
-  printf '%s\n' 'A dev skill already exists. Inspect it before replacing.' >&2
+  printf '%s\n' 'A dev skill already exists. Review it before updating.' >&2
 fi
 ```
 
-Start a new Codex session in that project and invoke `$dev`.
+Open a new Codex session in the project and invoke `$dev`.
 
-## Use in ChatGPT
+### ChatGPT
 
-Import the skill using the supported skill or plugin creation features available to your account or workspace. The skill source is located in [skills/dev](skills/dev/). Once DevOrch is registered and available, select `@devorch`.
+On accounts with skill creation enabled:
 
-The GitHub repository is not a ChatGPT marketplace listing.
+1. Open **Plugins → Skills → Create**.
+2. Choose **Create with chat** and provide [SKILL.md](skills/dev/SKILL.md) and [decision-rules.md](skills/dev/references/decision-rules.md). Ask ChatGPT to register the `dev` skill, preserving both files and the `references/` directory.
+3. Review and install the skill, then ask ChatGPT to use the `dev` skill.
 
-## Examples
+If DevOrch is registered as a plugin, select `@devorch` instead.
 
-| Task | Example request |
-| --- | --- |
-| Bug fix | Diagnose this failure and implement the smallest sufficient fix. |
-| Integration | Check the API against the installed dependency version before changing the integration. |
-| Feature development | Implement this feature using the existing architecture and acceptance criteria. |
-| QA | Determine whether the current commit's existing QA evidence is sufficient. |
-| Project resumption | Read the current project instructions and continue the next required task. |
+See the [ChatGPT Skills guide](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) for available installation methods.
 
-Prefix a request with `$dev` in Codex or select `@devorch` in a ChatGPT environment where it is registered.
+## Usage examples
+
+Start a request with `$dev` in Codex, or use the registered skill in ChatGPT.
+
+- **Bug fix:** Diagnose this regression and make the smallest fix using the existing tests.
+- **Integration:** Check the API signature against the installed library version, then resolve the failure.
+- **Feature:** Implement this feature within the existing architecture and acceptance criteria.
+- **QA:** Determine whether the current commit's QA evidence satisfies the acceptance criteria.
+- **Resume:** Read the current project instructions and continue the next required development task.
 
 ## Requirements
 
-- An environment that supports Agent Skills or equivalent skill registration.
-- Superpowers and Context7 are optional integrations and are not bundled. DevOrch uses them when available and relevant.
-- DevOrch is a set of instructions, not an execution engine. It uses the host's existing tools and does not grant additional permissions.
+An Agent Skills-compatible environment. Superpowers and Context7 are optional integrations; install them separately if you want to use their capabilities. DevOrch works with the development tools available in your environment.
 
 ## License
 
